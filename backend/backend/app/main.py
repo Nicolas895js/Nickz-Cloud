@@ -1,6 +1,6 @@
 TOKEN = os.getenv("NYKZ_TOKEN")
 
-def authorize(token):
+def (token):
     if not TOKEN:
         raise HTTPException(
             status_code=503,
