@@ -1,0 +1,11 @@
+
+services:
+  nykz-cloud:
+    build: .
+    container_name: nykz-cloud-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      NYKZ_TOKEN: ${NYKZ_TOKEN}
+      
