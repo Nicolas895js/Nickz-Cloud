@@ -155,7 +155,7 @@ async function checkAPI(){
   info.textContent = "API conectada com sucesso!";
  }catch(error){
   status.textContent = "● API OFFLINE";
-  info.textContent = "Não foi possível conectar à API.";
+  info.textContent = "ERRO: " + error.message;
  }
 }
 
