@@ -1,12 +1,15 @@
 
 import os
+
 from fastapi import FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+
 from app.cloud import cloud_info, check_gpu
+from app.agent import get_agent_info
 
 app = FastAPI(
     title="NYKZ CLOUD",
-    version="0.4.0"
+    version="0.5.0"
 )
 
 app.add_middleware(
@@ -40,7 +43,7 @@ def home():
     return {
         "name": "NYKZ CLOUD",
         "status": "online",
-        "version": "0.4.0"
+        "version": "0.5.0"
     }
 
 
@@ -59,6 +62,7 @@ def start(x_nykz_token: str = Header(default="")):
     global pc_status
     authorize(x_nykz_token)
     pc_status = "solicitado"
+
     return {
         "success": True,
         "message": "Solicitação recebida",
@@ -71,6 +75,7 @@ def stop(x_nykz_token: str = Header(default="")):
     global pc_status
     authorize(x_nykz_token)
     pc_status = "desligado"
+
     return {
         "success": True,
         "message": "Solicitação recebida",
@@ -86,3 +91,8 @@ def get_cloud_info():
 @app.get("/cloud/gpu")
 def get_cloud_gpu():
     return {"gpu": check_gpu()}
+
+
+@app.get("/agent/info")
+def get_agent():
+    return get_agent_info()
