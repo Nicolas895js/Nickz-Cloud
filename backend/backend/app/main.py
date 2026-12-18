@@ -1,9 +1,21 @@
+
 import os
 from fastapi import FastAPI, Header, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(
     title="NYKZ CLOUD",
-    version="0.2.0"
+    version="0.3.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://nickz-cloud-panel.onrender.com"
+    ],
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "X-NYKZ-TOKEN"]
 )
 
 TOKEN = os.getenv("NYKZ_TOKEN")
@@ -29,7 +41,7 @@ def home():
     return {
         "name": "NYKZ CLOUD",
         "status": "online",
-        "version": "0.2.0"
+        "version": "0.3.0"
     }
 
 
@@ -50,7 +62,7 @@ def start(x_nykz_token: str = Header(default="")):
     pc_status = "solicitado"
     return {
         "success": True,
-        "message": "Solicitação de inicialização recebida",
+        "message": "Solicitação recebida",
         "pc": pc_status
     }
 
@@ -62,6 +74,6 @@ def stop(x_nykz_token: str = Header(default="")):
     pc_status = "desligado"
     return {
         "success": True,
-        "message": "Solicitação de desligamento recebida",
+        "message": "Solicitação recebida",
         "pc": pc_status
     }
