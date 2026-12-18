@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NYKZ CLOUD</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;background:#080d18;color:white;
+  font-family:Arial,sans-serif;padding:20px;
+}
+header{display:flex;justify-content:space-between;
+align-items:center;margin-bottom:35px}
+.logo{font-size:25px;font-weight:bold;color:#65a8ff}
+.status{color:#55df9b;font-size:13px}
+main{max-width:650px;margin:auto}
+h1{font-size:30px}
+p{color:#aab5c8}
+.panel{
+ background:#131d30;border:1px solid #263b5c;
+ border-radius:18px;padding:22px;margin-top:20px
+}
+.screen{
+ background:#080e1b;border-radius:14px;
+ padding:35px 10px;text-align:center;
+ border:1px solid #263b5c
+}
+.pc{font-size:55px}
+button{
+ width:100%;padding:16px;margin-top:12px;
+ border:0;border-radius:10px;font-size:16px;
+ font-weight:bold;background:#2879ed;color:white
+}
+button:disabled{background:#35445c;color:#aab5c8}
+.secondary{background:#202e45}
+small{color:#91a1ba;display:block;margin-top:14px}
+footer{text-align:center;color:#72819a;margin-top:35px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">NYKZ CLOUD</div>
+ <div class="status">● API ONLINE</div>
+</header>
+
+<main>
+ <h1>Seu PC gamer na nuvem.</h1>
+ <p>Acesse sua máquina remotamente pelo celular ou notebook.</p>
+
+ <section class="panel">
+  <div class="screen">
+   <div class="pc">🖥️</div>
+   <h2>NYKZ GAMING PC</h2>
+   <p id="pcstatus">Máquina remota não conectada</p>
+  </div>
+
+  <button disabled>LIGAR PC</button>
+  <button class="secondary" disabled>DESLIGAR</button>
+  <button disabled>JOGAR</button>
+
+  <small>
+   A máquina gamer ainda precisa ser conectada.
+   Os controles serão ativados quando ela estiver pronta.
+  </small>
+ </section>
+
+ <section class="panel">
+  <h3>Servidor de controle</h3>
+  <p>API: <strong style="color:#55df9b">Online</strong></p>
+  <a href="https://nickz-cloud.onrender.com/health"
+     style="color:#65a8ff">Testar conexão da API →</a>
+ </section>
+</main>
+
+<footer>NYKZ CLOUD • Projeto em desenvolvimento</footer>
+</body>
+</html>
