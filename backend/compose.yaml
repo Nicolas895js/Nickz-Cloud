@@ -8,4 +8,8 @@ services:
       - "8000:8000"
     environment:
       NYKZ_TOKEN: ${NYKZ_TOKEN}
-      
+    volumes:
+      - nykz_data:/app/data
+
+volumes:
+  nykz_data:
